@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "energy-objects",
+    "name": "Energy Objects",
+    "title": "能量器物",
+    "description": "佩戴在身上，也安放在心上的日常能量器物。",
+    "image": "/assets/earth.png"
+  },
+  {
+    "slug": "mother-daughter",
+    "name": "Mother & Daughter",
+    "title": "母女守护系列",
+    "description": "为母亲与女儿设计的传递型礼物，让守护在代际之间温柔流动。",
+    "image": "/assets/metal.png"
+  },
+  {
+    "slug": "daily-rituals",
+    "name": "Daily DAO",
+    "title": "日常之道",
+    "description": "围绕穿搭、起居、写作和慢生活的内容与器物推荐。",
+    "image": "/assets/water.png"
+  }
+]

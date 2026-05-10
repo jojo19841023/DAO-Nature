@@ -1,117 +1,111 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import LoadingBlock from '../components/LoadingBlock';
+import ProductCard from '../components/ProductCard';
+import { useCart } from '../context/CartContext';
+import { getProduct, getProducts } from '../lib/api';
+import { formatCurrency } from '../lib/format';
 
 const ProductDetail = () => {
-  // Mock data for the requested example
-  const product = {
-    name: '安定红玛瑙手串',
-    elements: '土 / 火',
-    state: '安定、温暖、恢复生命力',
-    material: '天然南红玛瑙，手工打磨，色泽温润如玉。',
-    scenario: '日常佩戴、写作、旅行、情绪不稳时',
-    pairing: '棉麻白衬衫、亚麻长裙、银饰',
-    emotion: '“像午后温暖的泥土，在手腕间缓缓流动，给予你沉静的底气。”',
-    price: '¥ 880',
-    image: '/assets/earth.png'
-  };
+  const { slug } = useParams();
+  const { addItem } = useCart();
+  const [product, setProduct] = useState(null);
+  const [recommended, setRecommended] = useState([]);
+  const [message, setMessage] = useState('');
+
+  useEffect(() => {
+    async function load() {
+      const productData = await getProduct(slug);
+      setProduct(productData);
+      const related = await getProducts({ collection: productData.collection, limit: 4 });
+      setRecommended(related.filter((item) => item.slug !== productData.slug).slice(0, 3));
+    }
+
+    load();
+  }, [slug]);
+
+  if (!product) {
+    return <LoadingBlock title="正在打开器物详情..." />;
+  }
 
   return (
-    <div className="pt-24 min-h-screen bg-brand-pearl">
-      <div className="max-w-7xl mx-auto px-6 py-20 flex flex-col lg:flex-row gap-16">
-        {/* Left: Product Image */}
-        <motion.div 
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="w-full lg:w-3/5"
-        >
-          <div className="sticky top-32 space-y-8">
-            <div className="aspect-[4/5] bg-brand-linen rounded-sm overflow-hidden">
-              <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="aspect-square bg-brand-linen rounded-sm"></div>
-              <div className="aspect-square bg-brand-linen rounded-sm"></div>
-            </div>
+    <div className="px-6 py-16">
+      <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+        <div>
+          <div className="overflow-hidden rounded-sm bg-brand-linen">
+            <img src={product.coverImage} alt={product.name} className="h-full w-full object-cover" />
           </div>
-        </motion.div>
-
-        {/* Right: Product Info */}
-        <motion.div 
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="w-full lg:w-2/5 space-y-12"
-        >
-          <div className="space-y-4">
-            <div className="flex justify-between items-start">
-              <div>
-                <span className="text-[10px] tracking-[0.4em] text-brand-sage uppercase">ENERGY OBJECT</span>
-                <h1 className="text-4xl font-serif text-brand-wood mt-2">{product.name}</h1>
-              </div>
-            </div>
-            <p className="text-2xl text-brand-wood/80 font-light italic">{product.price}</p>
-          </div>
-
-          <div className="space-y-8 py-8 border-y border-brand-sand">
-            <div className="grid grid-cols-2 gap-y-8">
-              <div>
-                <h4 className="text-[10px] tracking-[0.2em] text-brand-sage mb-2">五行能量</h4>
-                <p className="text-brand-wood font-medium">{product.elements}</p>
-              </div>
-              <div>
-                <h4 className="text-[10px] tracking-[0.2em] text-brand-sage mb-2">女性状态</h4>
-                <p className="text-brand-wood font-medium">{product.state}</p>
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              <h4 className="text-[10px] tracking-[0.2em] text-brand-sage">情绪文字</h4>
-              <p className="text-brand-wood text-lg italic leading-relaxed">{product.emotion}</p>
-            </div>
-          </div>
-
-          <div className="space-y-10">
-            <div className="space-y-3">
-              <h4 className="text-[10px] tracking-[0.2em] text-brand-sage uppercase">材质说明</h4>
-              <p className="text-brand-wood/80 font-light leading-relaxed">{product.material}</p>
-            </div>
-
-            <div className="space-y-3">
-              <h4 className="text-[10px] tracking-[0.2em] text-brand-sage uppercase">适合场景</h4>
-              <p className="text-brand-wood/80 font-light leading-relaxed">{product.scenario}</p>
-            </div>
-
-            <div className="space-y-3">
-              <h4 className="text-[10px] tracking-[0.2em] text-brand-sage uppercase">搭配建议</h4>
-              <p className="text-brand-wood/80 font-light leading-relaxed">{product.pairing}</p>
-            </div>
-          </div>
-
-          <div className="pt-8 space-y-4">
-            <button className="w-full py-5 bg-brand-wood text-brand-pearl tracking-[0.2em] font-medium hover:bg-brand-wood/90 transition-all rounded-sm shadow-lg">
-              加入购物车 · ADD TO BAG
-            </button>
-            <p className="text-center text-[10px] text-brand-wood/40 tracking-widest">
-              FREE SHIPPING ON ORDERS OVER ¥2,000
-            </p>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* Recommended Section */}
-      <section className="py-32 px-6 border-t border-brand-sand">
-        <div className="max-w-7xl mx-auto">
-          <h3 className="text-2xl font-serif text-brand-wood italic mb-12">能量搭配推荐</h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[1, 2, 3, 4].map(idx => (
-              <div key={idx} className="group cursor-pointer">
-                <div className="aspect-square bg-brand-linen rounded-sm overflow-hidden mb-4">
-                  <img src="/assets/water.png" alt="Rec" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                </div>
-                <h5 className="text-sm font-light text-brand-wood">日光珍珠耳钉</h5>
-                <p className="text-xs text-brand-wood/40 italic">¥ 1,280</p>
+          <div className="mt-5 grid grid-cols-2 gap-4">
+            {product.gallery.map((image) => (
+              <div key={image} className="aspect-square overflow-hidden rounded-sm bg-brand-linen">
+                <img src={image} alt={product.name} className="h-full w-full object-cover" />
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <p className="eyebrow">{product.element} · {product.category}</p>
+          <h1 className="mt-3 text-4xl font-serif italic text-brand-wood md:text-5xl">{product.name}</h1>
+          <p className="mt-4 text-lg leading-8 text-brand-wood/70">{product.subtitle}</p>
+          <p className="mt-6 text-2xl italic text-brand-wood">{formatCurrency(product.price, product.currency)}</p>
+
+          <div className="mt-10 grid gap-6 border-y border-brand-sand py-10">
+            <div>
+              <p className="eyebrow mb-2">女性状态</p>
+              <p className="text-base text-brand-wood/80">{product.state}</p>
+            </div>
+            <div>
+              <p className="eyebrow mb-2">材质说明</p>
+              <p className="text-base text-brand-wood/80">{product.material}</p>
+            </div>
+            <div>
+              <p className="eyebrow mb-2">适合场景</p>
+              <p className="text-base text-brand-wood/80">{product.scenario}</p>
+            </div>
+            <div>
+              <p className="eyebrow mb-2">搭配建议</p>
+              <p className="text-base text-brand-wood/80">{product.pairing}</p>
+            </div>
+          </div>
+
+          <div className="mt-8 space-y-4">
+            <blockquote className="border-l border-brand-sage pl-5 text-lg font-serif italic leading-8 text-brand-wood/80">
+              {product.emotion}
+            </blockquote>
+            <p className="text-base leading-8 text-brand-wood/70">{product.story}</p>
+          </div>
+
+          <div className="mt-10 flex flex-col gap-4">
+            <button
+              className="btn-primary"
+              onClick={() => {
+                addItem(product, 1);
+                setMessage('已加入购物袋。');
+              }}
+            >
+              加入购物袋
+            </button>
+            <Link to="/checkout" className="btn-outline text-center">
+              直接结账
+            </Link>
+            {message ? <p className="text-sm text-brand-sage">{message}</p> : null}
+          </div>
+        </div>
+      </div>
+
+      <section className="mx-auto mt-24 max-w-7xl">
+        <div className="mb-10 flex items-end justify-between">
+          <div>
+            <p className="eyebrow mb-3">YOU MAY ALSO LIKE</p>
+            <h2 className="text-3xl font-serif italic text-brand-wood">同系列推荐</h2>
+          </div>
+          <Link to="/shop" className="eyebrow text-brand-wood hover:text-brand-sage">回到商城</Link>
+        </div>
+        <div className="grid gap-8 md:grid-cols-3">
+          {recommended.map((item) => (
+            <ProductCard key={item.slug} product={item} compact />
+          ))}
         </div>
       </section>
     </div>

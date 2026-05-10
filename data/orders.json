@@ -1,0 +1,32 @@
+[
+  {
+    "orderNumber": "DAO-260510-JRXN3F",
+    "status": "confirmed",
+    "createdAt": "2026-05-10T04:59:20.275Z",
+    "customer": {
+      "fullName": "Test Buyer",
+      "email": "test@example.com",
+      "phone": "123456",
+      "country": "Malaysia",
+      "city": "Kuala Lumpur",
+      "addressLine1": "Jalan Ampang 1",
+      "addressLine2": "",
+      "postalCode": ""
+    },
+    "notes": "",
+    "items": [
+      {
+        "slug": "sunlit-pearl-earrings",
+        "name": "日光珍珠耳钉",
+        "quantity": 1,
+        "unitPrice": 1280,
+        "coverImage": "/assets/water.png",
+        "subtotal": 1280
+      }
+    ],
+    "subtotal": 1280,
+    "shippingFee": 120,
+    "total": 1400,
+    "currency": "CNY"
+  }
+]

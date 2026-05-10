@@ -1,46 +1,40 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import SectionHeading from './SectionHeading';
 
 const elements = [
-  { id: 'water', name: '水 · WATER', product: '珍珠 PEARL', image: '/assets/water.png', color: 'bg-[#E5E9EC]' },
-  { id: 'wood', name: '木 · WOOD', product: '沉香 AGARWOOD', image: '/assets/wood.png', color: 'bg-[#E2E1DD]' },
-  { id: 'fire', name: '火 · FIRE', product: '琥珀 / 朱砂 AMBER', image: '/assets/fire.png', color: 'bg-[#EEE6DC]' },
-  { id: 'earth', name: '土 · EARTH', product: '翡翠 / 玛瑙 AGATE', image: '/assets/earth.png', color: 'bg-[#E8E7E3]' },
-  { id: 'metal', name: '金 · METAL', product: '金银 GOLD & SILVER', image: '/assets/metal.png', color: 'bg-[#F2F1EF]' },
+  { id: 'water', name: '水 · WATER', product: '珍珠与柔软流动', image: '/assets/water.png' },
+  { id: 'wood', name: '木 · WOOD', product: '沉香与生长感', image: '/assets/wood.png' },
+  { id: 'fire', name: '火 · FIRE', product: '琥珀与表达力', image: '/assets/fire.png' },
+  { id: 'earth', name: '土 · EARTH', product: '玛瑙与安定感', image: '/assets/earth.png' },
+  { id: 'metal', name: '金 · METAL', product: '金银与边界感', image: '/assets/metal.png' },
 ];
 
 const FiveElements = () => {
   return (
-    <section className="py-32 px-6 bg-brand-pearl">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-20">
-          <h2 className="text-sm tracking-[0.4em] text-brand-sage mb-4">THE FIVE ELEMENTS</h2>
-          <h3 className="text-4xl md:text-5xl font-serif text-brand-wood italic">自然能量，身体觉知</h3>
-        </div>
+    <section className="px-6 py-28">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeading
+          eyebrow="THE FIVE ELEMENTS"
+          title="自然能量，身体觉知"
+          description="每种元素都对应一种女性状态。你不是被定义，而是被邀请重新觉察自己此刻需要什么。"
+          align="center"
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
-          {elements.map((el, index) => (
-            <motion.div
-              key={el.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="group cursor-pointer"
-            >
-              <div className="relative aspect-[3/4] overflow-hidden mb-6 rounded-sm">
-                <img 
-                  src={el.image} 
-                  alt={el.name}
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+        <div className="mt-16 grid gap-6 md:grid-cols-3 lg:grid-cols-5">
+          {elements.map((element) => (
+            <Link key={element.id} to={`/shop?element=${element.id}`} className="group block">
+              <div className="aspect-[3/4] overflow-hidden rounded-sm bg-brand-linen">
+                <img
+                  src={element.image}
+                  alt={element.name}
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-brand-wood/0 group-hover:bg-brand-wood/10 transition-colors duration-500"></div>
               </div>
-              <div className="text-center">
-                <h4 className="text-xs tracking-[0.3em] font-medium text-brand-wood mb-2">{el.name}</h4>
-                <p className="text-sm text-brand-wood/50 font-light italic">{el.product}</p>
+              <div className="mt-5 text-center">
+                <h3 className="eyebrow text-brand-wood">{element.name}</h3>
+                <p className="mt-2 text-sm text-brand-wood/60">{element.product}</p>
               </div>
-            </motion.div>
+            </Link>
           ))}
         </div>
       </div>

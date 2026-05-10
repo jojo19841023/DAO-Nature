@@ -1,106 +1,82 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { Menu, ShoppingBag, X } from 'lucide-react';
+import { useCart } from '../context/CartContext';
+
+const links = [
+  { label: '首页', to: '/' },
+  { label: '能量器物', to: '/shop' },
+  { label: 'Daily DAO', to: '/daily' },
+  { label: '母女守护', to: '/collections/mother-daughter' },
+  { label: 'DAO Journal', to: '/journal' },
+  { label: '关于 DAO', to: '/about' },
+];
 
 const Navigation = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
-    { name: 'HOME', path: '/' },
-    { name: 'ENERGY OBJECTS', path: '/objects' },
-    { name: 'DAILY DAO', path: '/daily' },
-    { name: 'MOTHER & DAUGHTER', path: '/mother-daughter' },
-    { name: 'DAO JOURNAL', path: '/journal' },
-    { name: 'ABOUT', path: '/about' },
-  ];
+  const [open, setOpen] = useState(false);
+  const { itemCount } = useCart();
 
   return (
-    <nav 
-      className={`fixed w-full z-50 transition-all duration-700 ease-in-out ${
-        isScrolled ? 'bg-brand-pearl/90 backdrop-blur-md py-4 shadow-sm' : 'bg-transparent py-8'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-        {/* Mobile Menu Toggle */}
-        <button 
-          className="lg:hidden text-brand-wood text-sm"
-          onClick={() => setMobileMenuOpen(true)}
-        >
-          MENU
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-brand-sand/70 bg-brand-pearl/95 backdrop-blur">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+        <button className="lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
+          <Menu className="h-5 w-5 text-brand-wood" />
         </button>
 
-        {/* Navigation Links - Desktop */}
-        <div className="hidden lg:flex space-x-10 items-center">
-          {navLinks.slice(0, 3).map((link) => (
-            <Link key={link.name} to={link.path} className="nav-link">
-              {link.name}
-            </Link>
+        <nav className="hidden items-center gap-8 lg:flex">
+          {links.slice(0, 3).map((link) => (
+            <NavLink key={link.to} to={link.to} className="nav-link">
+              {link.label}
+            </NavLink>
           ))}
-        </div>
+        </nav>
 
-        {/* Logo */}
-        <Link to="/" className="text-3xl font-serif tracking-[0.2em] text-brand-wood text-center lg:mx-10">
+        <Link to="/" className="text-center text-2xl font-serif tracking-[0.35em] text-brand-wood">
           DAO
         </Link>
 
-        {/* Navigation Links - Desktop Right + Icons */}
-        <div className="flex items-center space-x-8">
-          <div className="hidden lg:flex space-x-10 items-center">
-            {navLinks.slice(3).map((link) => (
-              <Link key={link.name} to={link.path} className="nav-link">
-                {link.name}
-              </Link>
+        <div className="flex items-center gap-5">
+          <nav className="hidden items-center gap-8 lg:flex">
+            {links.slice(3).map((link) => (
+              <NavLink key={link.to} to={link.to} className="nav-link">
+                {link.label}
+              </NavLink>
             ))}
-          </div>
-          
-          <div className="flex items-center space-x-5 text-brand-wood">
-            <button className="hover:text-brand-sage transition-colors text-xs tracking-widest">SEARCH</button>
-            <button className="hover:text-brand-sage transition-colors relative">
-              <span className="text-xs tracking-widest">BAG</span>
-              <span className="absolute -top-1 -right-1 bg-brand-sage text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
-            </button>
-          </div>
+          </nav>
+          <Link to="/cart" className="relative inline-flex items-center gap-2 text-sm tracking-[0.2em] text-brand-wood">
+            <ShoppingBag className="h-4 w-4" />
+            <span className="hidden md:inline">BAG</span>
+            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-wood px-1 text-[10px] text-brand-pearl">
+              {itemCount}
+            </span>
+          </Link>
         </div>
       </div>
 
-      {/* Mobile Menu Overlay */}
-      <div 
-        className={`fixed inset-0 bg-brand-pearl z-[60] transition-transform duration-500 ease-in-out ${
-          mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
-      >
-        <div className="p-8 h-full flex flex-col">
-          <div className="flex justify-between items-center mb-16">
-            <span className="text-2xl font-serif tracking-widest">DAO</span>
-            <button className="text-sm" onClick={() => setMobileMenuOpen(false)}>CLOSE</button>
-          </div>
-          <div className="flex flex-col space-y-8">
-            {navLinks.map((link) => (
-              <Link 
-                key={link.name} 
-                to={link.path} 
-                className="text-2xl font-light tracking-widest text-brand-wood"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {link.name}
-              </Link>
-            ))}
-          </div>
-          <div className="mt-auto border-t border-brand-sand pt-8">
-            <p className="text-sm tracking-widest text-brand-wood/60 mb-4">THE WAY OF SOFT POWER</p>
-            <p className="text-xs text-brand-wood/40">© 2026 DAO · 她的自然之道</p>
-          </div>
+      <div className={`fixed inset-0 z-50 bg-brand-pearl px-8 py-8 transition-transform duration-500 lg:hidden ${open ? 'translate-x-0' : 'translate-x-full'}`}>
+        <div className="flex items-center justify-between">
+          <span className="text-2xl font-serif tracking-[0.3em]">DAO</span>
+          <button onClick={() => setOpen(false)} aria-label="Close menu">
+            <X className="h-5 w-5 text-brand-wood" />
+          </button>
+        </div>
+        <div className="mt-16 grid gap-8">
+          {links.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              className="text-2xl font-serif italic text-brand-wood"
+              onClick={() => setOpen(false)}
+            >
+              {link.label}
+            </NavLink>
+          ))}
+          <Link to="/cart" className="text-lg text-brand-wood/70" onClick={() => setOpen(false)}>
+            购物袋 · {itemCount}
+          </Link>
         </div>
       </div>
-    </nav>
+    </header>
   );
 };
 

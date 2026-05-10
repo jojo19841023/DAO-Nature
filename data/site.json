@@ -1,0 +1,39 @@
+{
+  "brandName": "DAO · 她的自然之道",
+  "tagline": "The Way of Soft Power",
+  "hero": {
+    "eyebrow": "TROPICAL ORIENTAL QUIET LUXURY",
+    "title": "自然能量器物，献给有故事的女性",
+    "description": "DAO 将五行能量、东方美学与热带慢生活编织成一组可以真实佩戴、真实使用、真实安住身心的日常器物。",
+    "primaryCta": {
+      "label": "探索能量器物",
+      "href": "/shop"
+    },
+    "secondaryCta": {
+      "label": "进入 Daily DAO",
+      "href": "/daily"
+    },
+    "image": "/assets/hero.png"
+  },
+  "contact": {
+    "email": "hello@dao-nature.com",
+    "phone": "+60 12-888 2188",
+    "whatsapp": "+60 12-888 2188"
+  },
+  "social": {
+    "instagram": "https://instagram.com/dao.nature",
+    "wechat": "DAO-NATURE",
+    "xiaohongshu": "DAO她的自然之道"
+  },
+  "shipping": {
+    "freeThreshold": 2000,
+    "flatRate": 120,
+    "currency": "CNY",
+    "leadTime": "订单确认后 2-4 个工作日发货"
+  },
+  "storeHighlights": [
+    "40+ 女性友好的柔和能量审美",
+    "每件商品配有情绪、场景与搭配建议",
+    "支持正式下单、订单确认与邮件留资"
+  ]
+}

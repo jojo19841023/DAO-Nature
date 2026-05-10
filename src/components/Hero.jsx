@@ -1,53 +1,39 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
-const Hero = () => {
+const Hero = ({ hero }) => {
+  const titleParts = hero.title.includes('，') ? hero.title.split('，') : [hero.title];
+
   return (
-    <section className="relative h-screen overflow-hidden">
-      {/* Background Image with Slow Zoom */}
+    <section className="relative min-h-[82vh] overflow-hidden">
       <div className="absolute inset-0">
-        <img 
-          src="/assets/hero.png" 
-          alt="DAO Brand Visual" 
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-brand-pearl/40"></div>
+        <img src={hero.image} alt={hero.title} className="h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(28,22,18,0.62),rgba(28,22,18,0.16))]" />
       </div>
 
-      {/* Content */}
-      <div className="relative h-full flex flex-col items-center justify-center text-center px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-          className="max-w-3xl"
-        >
-          <h2 className="text-brand-pearl text-sm tracking-[0.4em] uppercase mb-6 drop-shadow-md">
-            The Way of Soft Power
-          </h2>
-          <h1 className="text-6xl md:text-8xl font-serif text-brand-pearl mb-8 drop-shadow-xl tracking-tight">
-            DAO · 她的自然之道
+      <div className="relative mx-auto flex min-h-[82vh] max-w-7xl items-center px-6 py-20 md:py-24">
+        <div className="max-w-[900px]">
+          <p className="text-xs uppercase tracking-[0.5em] text-brand-pearl/85">{hero.eyebrow}</p>
+          <h1 className="mt-6 max-w-[10ch] text-[clamp(3.8rem,7.4vw,6.8rem)] font-serif font-medium leading-[0.98] tracking-[-0.03em] text-brand-pearl [text-wrap:balance] md:max-w-[12ch]">
+            {titleParts.map((part, index) => (
+              <span key={part}>
+                {part.trim()}
+                {index < titleParts.length - 1 ? '，' : null}
+                {index < titleParts.length - 1 ? <br /> : null}
+              </span>
+            ))}
           </h1>
-          
-          <div className="flex flex-col md:flex-row gap-6 justify-center mt-12">
-            <button className="px-10 py-4 bg-brand-pearl text-brand-wood font-medium tracking-widest hover:bg-brand-sand transition-all duration-500 rounded-sm">
-              EXPLORE ENERGY OBJECTS
-            </button>
-            <button className="px-10 py-4 border border-brand-pearl text-brand-pearl font-medium tracking-widest hover:bg-brand-pearl hover:text-brand-wood transition-all duration-500 rounded-sm">
-              DISCOVER YOUR ELEMENT
-            </button>
+          <p className="mt-8 max-w-3xl text-lg leading-8 text-brand-pearl/80 md:text-[1.15rem]">
+            {hero.description}
+          </p>
+          <div className="mt-10 flex flex-col gap-4 md:flex-row">
+            <Link to={hero.primaryCta.href} className="rounded-sm bg-brand-pearl px-8 py-4 text-sm tracking-[0.2em] text-brand-wood transition hover:bg-brand-sand">
+              {hero.primaryCta.label}
+            </Link>
+            <Link to={hero.secondaryCta.href} className="rounded-sm border border-brand-pearl/80 px-8 py-4 text-sm tracking-[0.2em] text-brand-pearl transition hover:bg-brand-pearl hover:text-brand-wood">
+              {hero.secondaryCta.label}
+            </Link>
           </div>
-        </motion.div>
-
-        {/* Scroll Indicator */}
-        <motion.div 
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center"
-        >
-          <span className="text-[10px] tracking-[0.3em] text-brand-pearl/80 mb-3">SCROLL</span>
-          <div className="w-[1px] h-12 bg-gradient-to-b from-brand-pearl to-transparent"></div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
